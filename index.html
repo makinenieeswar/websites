@@ -1,711 +1,632 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eeswar Makineni - AI Developer</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eeswar Makineni | CTO @ Nookly · Founder @ MET AI Solutions</title>
+  <meta name="description" content="Portfolio of Eeswar Makineni — CTO & Co-Founder of Nookly (nookly.uk), Founder & CEO of MET AI Solutions (metaisolutions.com), and AI/ML Engineer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: rgba(15, 20, 30, 0.72);
+      --surface-solid: #0f141e;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eef2f7;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      --accent-2: #06b6d4;
+      --radius: 16px;
+    }
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    body[data-theme="cyan"] {
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --accent-2: #8b5cf6;
+    }
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    body[data-theme="violet"] {
+      --accent: #8b5cf6;
+      --accent-glow: rgba(139, 92, 246, 0.25);
+      --accent-2: #10b981;
+    }
 
-    <style>
-        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-        :root{
-            --neon-blue:#00f3ff; --neon-purple:#bf00ff; --neon-pink:#ff00ea;
-            --dark-bg:#0a0e27; --darker-bg:#050810; --card-bg:rgba(15,23,42,.9);
-        }
-        html,body{width:100%;height:100%;overflow-x:hidden;scroll-behavior:smooth;}
-        body{
-            font-family:'Rajdhani','Orbitron',sans-serif;
-            background:var(--darker-bg); color:#fff;
-            min-height:100vh; position:relative;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-        .grid-background{
-            position:fixed; inset:0; z-index:0;
-            background:
-                linear-gradient(90deg,rgba(0,243,255,.03) 1px,transparent 1px),
-                linear-gradient(rgba(0,243,255,.03) 1px,transparent 1px);
-            background-size:50px 50px;
-            animation:gridMove 20s linear infinite;
-        }
-        @keyframes gridMove{0%{transform:translate(0,0)}100%{transform:translate(50px,50px)}}
+    /* Ambient Glow */
+    .glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 15%, var(--accent-glow), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.1), transparent 45%);
+    }
 
-        #particlesCanvas{position:fixed; inset:0; z-index:1; pointer-events:none;}
+    /* Progress Bar */
+    #progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 1000;
+    }
 
-        nav{
-            position:fixed; top:0; left:0; right:0;
-            background:rgba(5,8,16,.95); backdrop-filter:blur(20px);
-            padding:1.5rem 0; z-index:1000;
-            border-bottom:2px solid rgba(0,243,255,.2);
-            box-shadow:0 10px 40px rgba(0,243,255,.1);
-        }
-        nav .container{
-            max-width:1400px; margin:auto; padding:0 2rem;
-            display:flex; justify-content:space-between; align-items:center;
-        }
-        .logo{
-            font:900 2rem 'Orbitron',sans-serif; letter-spacing:3px;
-            background:linear-gradient(45deg,var(--neon-blue),var(--neon-purple),var(--neon-pink));
-            -webkit-background-clip:text; background-clip:text;
-            -webkit-text-fill-color:transparent;
-            animation:logoGlow 3s ease-in-out infinite;
-        }
-        @keyframes logoGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.5)}}
-        nav ul{display:flex; gap:3rem; list-style:none;}
-        nav a{
-            color:#fff; text-decoration:none; font-weight:600;
-            font-size:1.1rem; text-transform:uppercase; letter-spacing:2px;
-            position:relative; transition:all .3s;
-        }
-        nav a::before{content:'< ';color:var(--neon-blue);opacity:0;transition:all .3s;}
-        nav a::after{content:' />';color:var(--neon-blue);opacity:0;transition:all .3s;}
-        nav a:hover::before,nav a:hover::after{opacity:1}
-        nav a:hover{color:var(--neon-blue);text-shadow:0 0 20px var(--neon-blue);}
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 9, 14, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-left: 20px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+    .theme-dots { display: flex; gap: 8px; align-items: center; }
+    .theme-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.25);
+      cursor: pointer;
+    }
 
-        .hero{
-            min-height:100vh; display:flex; flex-direction:column;
-            align-items:center; justify-content:center;
-            padding:8rem 2rem 4rem; position:relative; z-index:2;
-        }
-        .hero-content{
-            max-width:1400px; width:100%; display:grid;
-            grid-template-columns:1fr 1fr; gap:6rem; align-items:center;
-        }
-        .hero-text{
-            position:relative;
-            z-index:10;
-        }
-        .hero-text h1{
-            font:900 5rem 'Orbitron',sans-serif; line-height:1.1; margin-bottom:1rem;
-            background:linear-gradient(45deg,#fff,var(--neon-blue),var(--neon-purple));
-            -webkit-background-clip:text; background-clip:text;
-            -webkit-text-fill-color:transparent;
-            animation:textGlow 2s ease-in-out infinite;
-        }
-        @keyframes textGlow{0%,100%{filter:drop-shadow(0 0 10px var(--neon-blue))}50%{filter:drop-shadow(0 0 30px var(--neon-blue))}}
-        .typing-effect{
-            font-size:1.8rem; color:var(--neon-blue); font-weight:600;
-            margin-bottom:2rem; font-family:'Courier New',monospace; min-height:2.2rem;
-        }
-        .hero-description{font-size:1.2rem; line-height:1.8; color:rgba(255,255,255,.8); margin-bottom:3rem;}
-        .cta-buttons{display:flex; gap:2rem;}
-        .btn-neon{
-            padding:1.2rem 3rem; font:700 1.1rem sans-serif;
-            text-transform:uppercase; letter-spacing:2px;
-            background:transparent; color:var(--neon-blue);
-            border:2px solid var(--neon-blue); border-radius:50px;
-            position:relative; overflow:hidden; text-decoration:none;
-            display:inline-block; transition:all .3s; cursor:pointer;
-        }
-        .btn-neon::before{
-            content:''; position:absolute; top:0; left:-100%;
-            width:100%; height:100%; background:var(--neon-blue);
-            transition:left .3s; z-index:-1;
-        }
-        .btn-neon:hover::before{left:0}
-        .btn-neon:hover{color:#000; box-shadow:0 0 30px var(--neon-blue),0 0 60px var(--neon-blue);}
-        .btn-neon.secondary{border-color:var(--neon-purple);color:var(--neon-purple);}
-        .btn-neon.secondary::before{background:var(--neon-purple);}
-        .btn-neon.secondary:hover{box-shadow:0 0 30px var(--neon-purple),0 0 60px var(--neon-purple);}
+    /* Container & Sections */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 84px 0; }
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .section-sub { color: var(--muted); max-width: 680px; margin-bottom: 36px; }
 
-        .profile-container{
-            position:relative;
-            z-index:5;
-        }
-        .profile-card{width:450px;height:450px;position:relative;margin:auto;}
-        .profile-rings{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;}
-        .ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-               border:2px solid; border-radius:50%; animation:rotateRing 10s linear infinite;}
-        .ring:nth-child(1){width:100%;height:100%;border-color:var(--neon-blue);animation-duration:8s;}
-        .ring:nth-child(2){width:85%;height:85%;border-color:var(--neon-purple);animation-duration:12s;animation-direction:reverse;}
-        .ring:nth-child(3){width:70%;height:70%;border-color:var(--neon-pink);animation-duration:15s;}
-        @keyframes rotateRing{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-        .profile-img-wrapper{
-            position:relative; width:400px;height:400px; margin:auto;
-            border-radius:50%; overflow:hidden; border:4px solid var(--neon-blue);
-            box-shadow:0 0 40px var(--neon-blue),0 0 80px var(--neon-purple),
-                       inset 0 0 40px rgba(0,243,255,.2);
-            animation:profilePulse 3s ease-in-out infinite;
-        }
-        @keyframes profilePulse{
-            0%,100%{box-shadow:0 0 40px var(--neon-blue),0 0 80px var(--neon-purple),inset 0 0 40px rgba(0,243,255,.2);}
-            50%{box-shadow:0 0 60px var(--neon-blue),0 0 120px var(--neon-purple),inset 0 0 60px rgba(0,243,255,.3);}
-        }
-        .profile-img-wrapper img{
-            width:100%;height:100%;object-fit:cover;
-            filter:brightness(.9) contrast(1.1);
-            object-position:center 20%;
-        }
-        .scan-line{
-            position:absolute; width:100%; height:2px;
-            background:linear-gradient(90deg,transparent,var(--neon-blue),transparent);
-            animation:scan 3s linear infinite;
-        }
-        @keyframes scan{from{top:0}to{top:100%}}
+    /* Hero */
+    .hero {
+      padding: 72px 0 60px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .role-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 580px; margin-bottom: 28px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #04110c; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
 
-        .stats-bar{
-            display:grid; grid-template-columns:repeat(3,1fr); gap:2rem;
-            margin-top:4rem; width:100%; max-width:1400px;
-        }
-        .stat-item{
-            text-align:center; padding:2rem; background:var(--card-bg);
-            border:2px solid rgba(0,243,255,.2); border-radius:15px;
-            backdrop-filter:blur(10px); transition:all .3s;
-        }
-        .stat-item:hover{
-            border-color:var(--neon-blue);
-            box-shadow:0 0 30px rgba(0,243,255,.3);
-            transform:translateY(-10px);
-        }
-        .stat-number{font:900 3rem 'Orbitron',sans-serif;color:var(--neon-blue);}
-        .stat-label{font-size:1.1rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:2px;}
+    /* Profile Card / Photo */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+    .avatar-ring {
+      width: 220px; height: 220px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      position: relative;
+    }
+    .avatar-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0d1320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .avatar-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .profile-meta { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 
-        section{
-            position:relative; z-index:2; max-width:1400px;
-            margin:auto; padding:8rem 2rem;
-        }
-        .section-title{
-            font:900 3.5rem 'Orbitron',sans-serif; text-align:center;
-            background:linear-gradient(45deg,var(--neon-blue),var(--neon-purple));
-            -webkit-background-clip:text; background-clip:text;
-            -webkit-text-fill-color:transparent; margin-bottom:1rem;
-        }
-        .section-subtitle{
-            font-size:1.3rem; color:rgba(255,255,255,.6);
-            text-transform:uppercase; letter-spacing:3px; text-align:center; margin-bottom:4rem;
-        }
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
 
-        .skills-grid{
-            display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2.5rem;
-        }
-        .skill-card{
-            background:var(--card-bg); padding:3rem 2rem; border-radius:20px;
-            border:2px solid rgba(0,243,255,.2); backdrop-filter:blur(10px);
-            position:relative; overflow:hidden; transition:all .4s;
-        }
-        .skill-card::before{
-            content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-            background:radial-gradient(circle,rgba(0,243,255,.1) 0%,transparent 70%);
-            transform:scale(0);transition:transform .6s;
-        }
-        .skill-card:hover::before{transform:scale(1);}
-        .skill-card:hover{
-            border-color:var(--neon-blue);
-            box-shadow:0 0 40px rgba(0,243,255,.4);
-            transform:translateY(-15px) scale(1.03);
-        }
-        .skill-icon{font-size:4rem; margin-bottom:1.5rem; color:var(--neon-blue);position:relative;z-index:1;}
-        .skill-card h3{font:1.8rem 'Orbitron',sans-serif;color:var(--neon-blue);margin-bottom:1rem;position:relative;z-index:1;}
-        .skill-card p{color:rgba(255,255,255,.7);line-height:1.8;position:relative;z-index:1;}
-        .skill-bar{margin-top:1.5rem;height:8px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;position:relative;z-index:1;}
-        .skill-progress{height:100%;background:linear-gradient(90deg,var(--neon-blue),var(--neon-purple));
-                        border-radius:10px;box-shadow:0 0 20px var(--neon-blue);animation:fillBar 2s ease;}
-        @keyframes fillBar{from{width:0}}
+    /* Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--accent); color: #04110c; border-color: var(--accent); }
 
-        .projects-grid{
-            display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:3rem;
-        }
-        .project-card{
-            background:var(--card-bg); border-radius:20px; overflow:hidden;
-            border:2px solid rgba(0,243,255,.2); backdrop-filter:blur(10px);
-            transition:all .4s; position:relative;
-        }
-        .project-card::after{
-            content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
-            background:linear-gradient(90deg,transparent,rgba(0,243,255,.2),transparent);
-            transition:left .6s;
-        }
-        .project-card:hover::after{left:100%;}
-        .project-card:hover{
-            border-color:var(--neon-blue);
-            box-shadow:0 0 50px rgba(0,243,255,.4);
-            transform:translateY(-20px) scale(1.03);
-        }
-        .project-image{
-            height:280px; position:relative; overflow:hidden;
-        }
-        .project-image img{
-            width:100%;height:100%;object-fit:cover;
-            transition:transform .6s;
-        }
-        .project-card:hover .project-image img{
-            transform:scale(1.1);
-        }
-        .project-overlay{
-            position:absolute;inset:0;
-            background:linear-gradient(135deg,rgba(0,243,255,.3),rgba(191,0,255,.3));
-            display:flex;align-items:center;justify-content:center;
-            font-size:4rem;color:rgba(255,255,255,.9);
-            transition:opacity .3s;
-        }
-        .project-card:hover .project-overlay{opacity:.7;}
-        .project-content{padding:2.5rem;position:relative;z-index:1;}
-        .project-content h3{font:1.8rem 'Orbitron',sans-serif;color:#fff;margin-bottom:1rem;}
-        .project-content p{color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:1.5rem;}
-        .tag{
-            padding:.5rem 1.2rem; background:rgba(0,243,255,.1);
-            border:1px solid var(--neon-blue); border-radius:20px;
-            font-size:.9rem; color:var(--neon-blue); font-weight:600;
-            text-transform:uppercase; letter-spacing:1px; margin-right:.8rem;
-            display:inline-block;margin-bottom:.5rem;
-        }
+    /* Interactive AI Lab */
+    .lab-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0a0f18;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      margin: 12px 0;
+    }
+    .lab-output {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+    }
 
-        .timeline{position:relative;padding:3rem 0;}
-        .timeline::before{
-            content:''; position:absolute; left:50%; transform:translateX(-50%);
-            width:4px; height:100%; background:linear-gradient(180deg,var(--neon-blue),var(--neon-purple),var(--neon-pink));
-            box-shadow:0 0 20px var(--neon-blue);
-        }
-        .timeline-item{
-            display:flex; margin-bottom:5rem; position:relative; align-items:center;
-        }
-        .timeline-item:nth-child(odd){flex-direction:row-reverse;}
-        .timeline-content{
-            width:45%; background:var(--card-bg); padding:2.5rem;
-            border-radius:20px; border:2px solid rgba(0,243,255,.2);
-            backdrop-filter:blur(10px); transition:all .4s;
-        }
-        .timeline-content:hover{
-            border-color:var(--neon-blue); box-shadow:0 0 40px rgba(0,243,255,.3);
-            transform:scale(1.05);
-        }
-        .timeline-date{
-            position:absolute; left:50%; transform:translateX(-50%);
-            background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));
-            padding:1rem 2rem; border-radius:50px; font-weight:700;
-            font-family:'Orbitron',sans-serif; box-shadow:0 0 30px rgba(0,243,255,.5);
-            white-space:nowrap; border:2px solid rgba(255,255,255,.2);
-        }
-        .achievement-img{
-            width:100%;height:220px;object-fit:cover;border-radius:15px;margin-bottom:1.5rem;
-            border:2px solid rgba(0,243,255,.3);transition:all .3s;
-        }
-        .achievement-img:hover{transform:scale(1.05);border-color:var(--neon-blue);box-shadow:0 0 30px rgba(0,243,255,.5);}
-        .achievement-title{font-size:1.6rem;font-weight:700;color:var(--neon-blue);margin-bottom:1rem;
-                          font-family:'Orbitron',sans-serif;}
-        .achievement-desc{color:rgba(255,255,255,.7);line-height:1.8;}
+    /* Terminal */
+    .terminal {
+      background: #06080d;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+    .term-out { min-height: 110px; color: #cbd5e1; margin-bottom: 12px; white-space: pre-wrap; }
+    .term-row { display: flex; gap: 8px; align-items: center; }
+    .term-prompt { color: var(--accent); }
+    .term-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--text); font-family: inherit; font-size: inherit;
+    }
 
-        .contact-grid{
-            display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;
-        }
-        .contact-card{
-            background:var(--card-bg); padding:2rem; border-radius:20px;
-            border:2px solid rgba(0,243,255,.2); backdrop-filter:blur(10px);
-            display:flex; align-items:center; gap:2rem; margin-bottom:2rem;
-            transition:all .4s;
-        }
-        .contact-card:hover{
-            border-color:var(--neon-blue); box-shadow:0 0 30px rgba(0,243,255,.3);
-            transform:translateX(10px);
-        }
-        .contact-icon{font-size:3rem;color:var(--neon-blue);}
-        .contact-card strong{display:block;margin-bottom:.5rem;font-size:1.2rem;}
-        .contact-card p{color:rgba(255,255,255,.7);}
-        .social-grid{
-            display:grid; grid-template-columns:repeat(3,1fr); gap:2rem;
-        }
-        .social-card{
-            background:var(--card-bg); padding:2.5rem; border-radius:20px;
-            border:2px solid rgba(0,243,255,.2); backdrop-filter:blur(10px);
-            text-align:center; text-decoration:none; transition:all .4s; display:block;
-        }
-        .social-card:hover{
-            border-color:var(--neon-blue); box-shadow:0 0 40px rgba(0,243,255,.4);
-            transform:translateY(-15px) scale(1.1);
-        }
-        .social-card i{font-size:3rem;color:var(--neon-blue);display:block;margin-bottom:1rem;}
-        .social-card span{color:#fff;font-weight:600;text-transform:uppercase;letter-spacing:2px;}
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .contact-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-val { font-weight: 600; word-break: break-word; }
+    .copy-btn {
+      margin-top: 6px;
+      align-self: flex-start;
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
 
-        footer{
-            background:var(--darker-bg); border-top:2px solid rgba(0,243,255,.2);
-            padding:4rem 2rem; text-align:center; position:relative; z-index:2;
-        }
-        .footer-links{display:flex; justify-content:center; gap:3rem; margin-bottom:2rem; flex-wrap:wrap;}
-        .footer-links a{color:rgba(255,255,255,.6);text-decoration:none;text-transform:uppercase;letter-spacing:2px;transition:all .3s;}
-        .footer-links a:hover{color:var(--neon-blue);text-shadow:0 0 10px var(--neon-blue);}
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--surface-solid);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0; pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s;
+      z-index: 999;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
 
-        @media (max-width:1024px){
-            .hero-content,.contact-grid{grid-template-columns:1fr; gap:4rem;}
-            .profile-card,.profile-img-wrapper{width:350px;height:350px;}
-            .timeline::before{left:0;}
-            .timeline-item{flex-direction:column !important;align-items:flex-start;}
-            .timeline-content{width:100%;margin-left:3rem;}
-            .timeline-date{left:0;transform:none;}
-            .social-grid{grid-template-columns:repeat(2,1fr);}
-        }
-        @media (max-width:768px){
-            nav ul{gap:1rem;font-size:.9rem;}
-            .hero-text h1{font-size:3rem;}
-            .typing-effect{font-size:1.3rem;}
-            .stats-bar{grid-template-columns:1fr;}
-            .section-title{font-size:2.5rem;}
-            .projects-grid,.skills-grid{grid-template-columns:1fr;}
-            .profile-card,.profile-img-wrapper{width:280px;height:280px;}
-            .cta-buttons{flex-direction:column;}
-            .social-grid{grid-template-columns:1fr;}
-        }
-    </style>
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; text-align: left; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
 </head>
 <body>
+  <div class="glow-bg"></div>
+  <div id="progress"></div>
 
-    <div class="grid-background"></div>
-    <canvas id="particlesCanvas"></canvas>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand"><span class="brand-dot"></span>Eeswar Makineni</a>
+      <nav>
+        <a href="#ventures">Ventures</a>
+        <a href="#projects">Projects</a>
+        <a href="#lab">AI Lab</a>
+        <a href="#console">Console</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="theme-dots" title="Switch accent theme">
+        <button class="theme-dot" style="background:#10b981" onclick="setTheme('')" aria-label="Emerald theme"></button>
+        <button class="theme-dot" style="background:#06b6d4" onclick="setTheme('cyan')" aria-label="Cyan theme"></button>
+        <button class="theme-dot" style="background:#8b5cf6" onclick="setTheme('violet')" aria-label="Violet theme"></button>
+      </div>
+    </div>
+  </header>
 
-    <nav>
-        <div class="container">
-            <div class="logo">EM</div>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#achievements">Journey</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="role-badges">
+          <a class="badge" href="https://nookly.uk" target="_blank" rel="noopener"><span class="dot"></span>CTO &amp; Co-Founder · Nookly</a>
+          <a class="badge" href="https://metaisolutions.com" target="_blank" rel="noopener"><span class="dot"></span>Founder &amp; CEO · MET AI Solutions</a>
         </div>
-    </nav>
-
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>EESWAR MAKINENI</h1>
-                <div class="typing-effect"></div>
-                <p class="hero-description">
-                    Transforming ideas into intelligent systems. Specializing in AI/ML,
-                    Computer Vision, Cloud Architecture, and cutting-edge web technologies.
-                    Building the future, one algorithm at a time.
-                </p>
-                <div class="cta-buttons">
-                    <a href="#projects" class="btn-neon">View Projects</a>
-                    <a href="#contact" class="btn-neon secondary">Connect</a>
-                </div>
-            </div>
-
-            <div class="profile-container">
-                <div class="profile-card">
-                    <div class="profile-rings">
-                        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-                    </div>
-                    <div class="profile-img-wrapper">
-                        <img src="https://raw.githubusercontent.com/makinenieeswar/websites/06759f76d2e1b1d2efdcfa1fd6ef153afbdfc68a/eswarpick.jpg" alt="Eeswar Makineni" id="profileImage">
-                        <div class="scan-line"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="stats-bar">
-            <div class="stat-item"><div class="stat-number">3+</div><div class="stat-label">AI Projects</div></div>
-            <div class="stat-item"><div class="stat-number">10+</div><div class="stat-label">Technologies</div></div>
-            <div class="stat-item"><div class="stat-number">∞</div><div class="stat-label">Innovation</div></div>
-        </div>
-    </section>
-
-    <section id="skills">
-        <h2 class="section-title">EXPERTISE</h2>
-        <p class="section-subtitle">Technologies I Master</p>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fas fa-code"></i></div>
-                <h3>Web Development</h3>
-                <p>Full-stack development with React, Node.js, and modern frameworks. Creating responsive, high-performance web applications with cutting-edge technologies.</p>
-                <div class="skill-bar"><div class="skill-progress" style="width:95%"></div></div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fas fa-mobile-alt"></i></div>
-                <h3>Mobile Development</h3>
-                <p>Cross-platform apps with Flutter. Native Android development with beautiful UIs, seamless performance, and exceptional user experiences.</p>
-                <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fas fa-cloud"></i></div>
-                <h3>Cloud & API</h3>
-                <p>AWS cloud architecture, scalable API design, and robust backend systems. Expert in DevOps practices and CI/CD implementation.</p>
-                <div class="skill-bar"><div class="skill-progress" style="width:88%"></div></div>
-            </div>
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fas fa-robot"></i></div>
-                <h3>AI & Machine Learning</h3>
-                <p>Computer vision, deep learning, neural networks. Building intelligent automation systems and innovative AI-powered solutions.</p>
-                <div class="skill-bar"><div class="skill-progress" style="width:92%"></div></div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects">
-        <h2 class="section-title">PROJECTS</h2>
-        <p class="section-subtitle">Featured Work & Innovation</p>
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop" alt="Healthcare AI">
-                    <div class="project-overlay"><i class="fas fa-heartbeat"></i></div>
-                </div>
-                <div class="project-content">
-                    <h3>Heart Stroke Detection System</h3>
-                    <p>AI-powered web portal utilizing advanced machine learning algorithms to predict heart stroke risk in patients. Features real-time data analysis, early detection warnings, and comprehensive health insights for preventive healthcare.</p>
-                    <div>
-                        <span class="tag">Python</span>
-                        <span class="tag">TensorFlow</span>
-                        <span class="tag">ML</span>
-                        <span class="tag">Healthcare</span>
-                        <span class="tag">Web App</span>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=600&h=400&fit=crop" alt="Hospital Monitoring">
-                    <div class="project-overlay"><i class="fas fa-hospital"></i></div>
-                </div>
-                <div class="project-content">
-                    <h3>Hospital Patient Monitoring</h3>
-                    <p>Real-time computer vision system for intelligent object detection and comprehensive patient monitoring. Features automated tracking, instant alerts, and AI-driven analytics for enhanced healthcare delivery and patient safety.</p>
-                    <div>
-                        <span class="tag">Computer Vision</span>
-                        <span class="tag">OpenCV</span>
-                        <span class="tag">AI</span>
-                        <span class="tag">IoT</span>
-                        <span class="tag">Real-time</span>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop" alt="Cybersecurity">
-                    <div class="project-overlay"><i class="fas fa-shield-alt"></i></div>
-                </div>
-                <div class="project-content">
-                    <h3>Phishing Website Detector</h3>
-                    <p>ML-trained web application that identifies malicious phishing websites through intelligent pattern recognition. Provides instant security assessments, threat analysis, and real-time protection for safer browsing experiences.</p>
-                    <div>
-                        <span class="tag">Machine Learning</span>
-                        <span class="tag">Security</span>
-                        <span class="tag">Flask</span>
-                        <span class="tag">Web</span>
-                        <span class="tag">Classification</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="achievements">
-        <h2 class="section-title">JOURNEY</h2>
-        <p class="section-subtitle">Achievements & Milestones</p>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-date">November 2025</div>
-                <div class="timeline-content">
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&h=300&fit=crop" alt="Achievement" class="achievement-img">
-                    <div class="achievement-title">🎯 Latest Innovation</div>
-                    <p class="achievement-desc">Add your latest achievement, project completion, certification, or collaboration here. Update monthly with your professional milestones and showcase your continuous growth!</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">October 2025</div>
-                <div class="timeline-content">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=300&fit=crop" alt="Achievement" class="achievement-img">
-                    <div class="achievement-title">🚀 Major Breakthrough</div>
-                    <p class="achievement-desc">Share your hackathons, workshops, awards, or any professional achievement. Keep your portfolio dynamic with regular updates and demonstrate your journey of excellence!</p>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-date">September 2025</div>
-                <div class="timeline-content">
-                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=300&fit=crop" alt="Achievement" class="achievement-img">
-                    <div class="achievement-title">💡 Technical Excellence</div>
-                    <p class="achievement-desc">Document your learning journey, new skills acquired, certifications earned, or contributions to open-source projects. Every milestone counts in your professional growth!</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact">
-        <h2 class="section-title">CONNECT</h2>
-        <p class="section-subtitle">Let's Build Something Amazing Together</p>
-        <div class="contact-grid">
-            <div>
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                    <div><strong>Email</strong><p>eeswarmakineni@outlook.com</p></div>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                    <div><strong>Phone</strong><p>+44 7352 688851</p></div>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                    <div><strong>Location</strong><p>London, United Kingdom</p></div>
-                </div>
-            </div>
-            <div>
-                <h3 style="font-size:2rem;margin-bottom:2rem;text-align:center;font-family:'Orbitron',sans-serif;">Social Networks</h3>
-                <div class="social-grid">
-                    <a href="https://github.com/makinenieeswar" target="_blank" class="social-card">
-                        <i class="fab fa-github"></i><span>GitHub</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/makineni-eeswar-69b222253" target="_blank" class="social-card">
-                        <i class="fab fa-linkedin"></i><span>LinkedIn</span>
-                    </a>
-                    <a href="https://www.youtube.com/@EeswarMakineni" target="_blank" class="social-card">
-                        <i class="fab fa-youtube"></i><span>YouTube</span>
-                    </a>
-                    <a href="mailto:eeswarmakineni@outlook.com" class="social-card">
-                        <i class="fas fa-envelope"></i><span>Email</span>
-                    </a>
-                    <a href="tel:+447352688851" class="social-card">
-                        <i class="fas fa-phone"></i><span>Call</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-links">
-            <a href="#home">Home</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#achievements">Journey</a>
-            <a href="#contact">Contact</a>
-        </div>
-        <p style="font-size:1.1rem;margin-bottom:.5rem;">&copy; 2025 Eeswar Makineni. All Rights Reserved.</p>
-        <p style="color:rgba(255,255,255,.5);font-family:'Courier New',monospace;">
-            &lt;/&gt; Crafted with AI & Innovation
+        <h1>Building <span class="gradient-text">human-in-the-loop AI</span> for healthcare &amp; enterprise.</h1>
+        <p>
+          AI &amp; Software Engineer pursuing an MSc in Artificial Intelligence &amp; Robotics at the University of Hertfordshire. Leading technology for UK care software at <strong>Nookly</strong> and custom AI systems at <strong>MET AI Solutions</strong>.
         </p>
-    </footer>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#ventures">Explore Ventures</a>
+          <a class="btn btn-secondary" href="#lab">Try Interactive AI Lab</a>
+          <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+        </div>
+      </div>
 
-    <script>
-        // Canvas Particles Animation
-        const canvas = document.getElementById('particlesCanvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        window.addEventListener('resize',()=> {
-            canvas.width=window.innerWidth; 
-            canvas.height=window.innerHeight;
-        });
+      <!-- Profile Picture Card -->
+      <aside class="profile-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner" id="avatarBox">
+            <img src="profile.jpg" alt="Eeswar Makineni" onerror="this.remove(); document.getElementById('avatarBox').textContent='EM';" />
+          </div>
+        </div>
+        <h3>Eeswar Makineni</h3>
+        <div class="profile-meta">London / Hertfordshire, UK</div>
+        <div class="profile-meta">B.Tech CSE (AI &amp; ML) · MSc AI &amp; Robotics</div>
+      </aside>
+    </section>
 
-        class Particle{
-            constructor(){
-                this.reset();
-                this.y = Math.random()*canvas.height;
-                this.opacity = Math.random()*0.5+0.5;
-            }
-            reset(){
-                this.x = Math.random()*canvas.width;
-                this.size = Math.random()*3+1;
-                this.speedX = Math.random()*2-1;
-                this.speedY = Math.random()*2+1;
-            }
-            update(){
-                this.x += this.speedX;
-                this.y += this.speedY;
-                if(this.y>canvas.height) this.reset();
-                if(this.x<0||this.x>canvas.width) this.speedX=-this.speedX;
-            }
-            draw(){
-                ctx.shadowColor='rgb(0,243,255)'; 
-                ctx.shadowBlur=10;
-                ctx.fillStyle=`rgba(0,243,255,${this.opacity})`;
-                ctx.beginPath(); 
-                ctx.arc(this.x,this.y,this.size,0,Math.PI*2); 
-                ctx.fill();
-            }
-        }
-        
-        const particles = Array.from({length:100},()=>new Particle());
-        
-        function animate(){ 
-            ctx.clearRect(0,0,canvas.width,canvas.height);
-            particles.forEach(p=>{p.update();p.draw();});
-            requestAnimationFrame(animate);
-        }
-        animate();
+    <!-- Ventures -->
+    <section id="ventures">
+      <div class="section-kicker">Ventures &amp; Leadership</div>
+      <h2 class="section-title">Nookly &amp; MET AI Solutions</h2>
+      <p class="section-sub">Two complementary organizations turning applied machine learning into reliable, compliant, real-world software.</p>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Nookly — Smart &amp; Safe UK Care Platform</h3>
+          <p>As <strong>CTO &amp; Co-Founder</strong>, I lead platform architecture and AI engineering—turning plain carer notes into structured, staff-approved records, automating shift handovers, and surfacing early health risks in alignment with UK care standards.</p>
+          <div class="tags">
+            <span class="tag">CQC Aligned</span>
+            <span class="tag">GDPR Compliant</span>
+            <span class="tag">NHS Digital Ready</span>
+            <span class="tag">Cyber Essentials Plus</span>
+          </div>
+          <div class="btn-row" style="margin-top:20px;">
+            <a class="btn btn-primary" href="https://nookly.uk" target="_blank" rel="noopener">Visit nookly.uk ↗</a>
+          </div>
+        </article>
 
-        // Typing Effect
-        const typingEl = document.querySelector('.typing-effect');
-        const phrases = [
-            'AI Developer & Full Stack Engineer',
-            'Computer Vision Specialist',
-            'Cloud Architecture Expert',
-            'Innovation Driver & Problem Solver'
-        ];
-        let phraseIndex=0, charIndex=0, isDeleting=false;
-        
-        function type(){
-            const currentPhrase = phrases[phraseIndex];
-            
-            if(!isDeleting){
-                typingEl.textContent = currentPhrase.slice(0,charIndex);
-                charIndex++;
-                if(charIndex > currentPhrase.length){
-                    isDeleting=true;
-                    setTimeout(type,2000);
-                    return;
-                }
-                setTimeout(type,100);
-            } else {
-                typingEl.textContent = currentPhrase.slice(0,charIndex);
-                charIndex--;
-                if(charIndex === 0){
-                    isDeleting=false;
-                    phraseIndex=(phraseIndex+1)%phrases.length;
-                    setTimeout(type,500);
-                    return;
-                }
-                setTimeout(type,50);
-            }
-        }
-        type();
+        <article class="card">
+          <h3>MET AI Solutions Pvt Ltd</h3>
+          <p>As <strong>Founder &amp; CEO</strong>, I oversee custom AI product development, computer vision pipelines, intelligent automation, and scalable full-stack web &amp; cloud engineering for clients across healthcare and technology.</p>
+          <div class="tags">
+            <span class="tag">AI &amp; ML Systems</span>
+            <span class="tag">Computer Vision</span>
+            <span class="tag">Cloud Architecture</span>
+            <span class="tag">Full-Stack Web</span>
+          </div>
+          <div class="btn-row" style="margin-top:20px;">
+            <a class="btn btn-secondary" href="https://metaisolutions.com" target="_blank" rel="noopener">Visit metaisolutions.com ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        // Smooth Scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-            anchor.addEventListener('click',e=>{
-                e.preventDefault();
-                const target = document.querySelector(anchor.getAttribute('href'));
-                if(target){
-                    target.scrollIntoView({behavior:'smooth',block:'start'});
-                }
-            });
-        });
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-kicker">Selected Work</div>
+      <h2 class="section-title">AI Case Studies &amp; Engineering</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProjects('healthcare', this)">Healthcare AI</button>
+        <button class="filter-btn" onclick="filterProjects('cv', this)">Computer Vision</button>
+        <button class="filter-btn" onclick="filterProjects('security', this)">Security ML</button>
+      </div>
+      <div class="grid-2" id="projectGrid">
+        <article class="card project" data-cat="healthcare">
+          <h3>Nookly Proactive Risk Engine</h3>
+          <p>Detects early deterioration patterns across nutrition, falls, and wellbeing from staff-approved daily care logs so managers can intervene early.</p>
+          <div class="tags"><span class="tag">Human-in-the-Loop</span><span class="tag">Risk Alerts</span><span class="tag">UK Care</span></div>
+        </article>
+        <article class="card project" data-cat="healthcare">
+          <h3>Heart Stroke Detection System</h3>
+          <p>ML-powered web portal predicting heart stroke risk from patient indicators with real-time analysis and preventive risk warnings.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Web App</span></div>
+        </article>
+        <article class="card project" data-cat="cv">
+          <h3>Hospital Patient Monitoring</h3>
+          <p>Real-time computer vision pipeline for automated patient tracking, object detection, and instant safety alerts inside care environments.</p>
+          <div class="tags"><span class="tag">OpenCV</span><span class="tag">Computer Vision</span><span class="tag">Real-time</span></div>
+        </article>
+        <article class="card project" data-cat="security">
+          <h3>Phishing Website Detector</h3>
+          <p>Machine learning classifier that evaluates suspicious URLs and patterns to provide fast threat assessments for safer browsing.</p>
+          <div class="tags"><span class="tag">Flask</span><span class="tag">Classification</span><span class="tag">Security</span></div>
+        </article>
+      </div>
+    </section>
 
-        // Intersection Observer for Fade-in Animations
-        const observerOptions = {
-            threshold:0.1,
-            rootMargin:'0px 0px -100px 0px'
-        };
-        
-        const observer = new IntersectionObserver(entries=>{
-            entries.forEach(entry=>{
-                if(entry.isIntersecting){
-                    entry.target.style.opacity='1';
-                    entry.target.style.transform='translateY(0)';
-                }
-            });
-        },observerOptions);
-        
-        document.querySelectorAll('.skill-card,.project-card,.timeline-item,.stat-item').forEach(el=>{
-            el.style.opacity='0';
-            el.style.transform='translateY(50px)';
-            el.style.transition='all 0.6s ease';
-            observer.observe(el);
-        });
+    <!-- Interactive AI Lab -->
+    <section id="lab">
+      <div class="section-kicker">Interactive Sandbox</div>
+      <h2 class="section-title">Live AI Demos (Client-Side)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Phishing URL Risk Scanner</h3>
+          <p>Test any URL for common lexical phishing signals.</p>
+          <input class="lab-input" id="urlInput" type="text" placeholder="e.g. http://verify-bank-login.xyz/secure" />
+          <button class="btn btn-primary" onclick="scanUrl()">Analyze URL</button>
+          <div class="lab-output" id="urlOutput">Enter a URL above and click Analyze URL.</div>
+        </div>
 
-        // Add scroll progress indicator
-        window.addEventListener('scroll',()=>{
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const progress = (scrollTop / scrollHeight) * 100;
-            
-            // You can add a progress bar if desired
-        });
-    </script>
+        <div class="card">
+          <h3>Nookly Note Structurer (Demo)</h3>
+          <p>See how plain carer notes become structured entries pending staff sign-off.</p>
+          <input class="lab-input" id="noteInput" type="text" value="Margaret ate half her lunch, drank 200ml water, seemed cheerful." />
+          <button class="btn btn-primary" onclick="structureNote()">Structure Note</button>
+          <div class="lab-output" id="noteOutput">Click Structure Note to preview human-in-the-loop output.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Console -->
+    <section id="console">
+      <div class="section-kicker">Developer Terminal</div>
+      <h2 class="section-title">eeswar@ai-hq:~$</h2>
+      <div class="terminal">
+        <div class="term-out" id="termOut">Welcome! Type "help" to see available commands (nookly, metai, skills, contact, clear).</div>
+        <div class="term-row">
+          <span class="term-prompt">eeswar@ai-hq:~$</span>
+          <input class="term-input" id="termIn" placeholder="Type a command and press Enter..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-kicker">Connect</div>
+      <h2 class="section-title">Let's Build Something Meaningful</h2>
+      <p class="section-sub">Reach out for AI engineering, Nookly demos, or MET AI Solutions partnerships.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <span class="contact-val">eeswarmakineni@outlook.com</span>
+          <button class="copy-btn" onclick="copyText('eeswarmakineni@outlook.com')">Copy Email</button>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Phone</span>
+          <span class="contact-val">+44 7352 688851</span>
+          <button class="copy-btn" onclick="copyText('+44 7352 688851')">Copy Phone</button>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">LinkedIn</span>
+          <a class="contact-val" style="color:var(--accent); text-decoration:none;" href="https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+          <span style="font-size:0.75rem; color:var(--muted);">Replace handle in index.html</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">GitHub</span>
+          <a class="contact-val" style="color:var(--accent); text-decoration:none;" href="https://github.com/makinenieeswar" target="_blank" rel="noopener">github.com/makinenieeswar ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Eeswar Makineni · CTO @ Nookly (nookly.uk) · Founder @ MET AI Solutions (metaisolutions.com)</div>
+  </footer>
+
+  <div id="toast">Copied to clipboard!</div>
+
+  <script>
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+    });
+
+    // Theme switcher
+    function setTheme(name) {
+      if (name) document.body.setAttribute('data-theme', name);
+      else document.body.removeAttribute('data-theme');
+    }
+
+    // Project filter
+    function filterProjects(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    // Phishing scanner (client-side heuristic demo)
+    function scanUrl() {
+      const val = document.getElementById('urlInput').value.trim().toLowerCase();
+      const out = document.getElementById('urlOutput');
+      if (!val) { out.textContent = 'Please enter a URL first.'; return; }
+      let score = 0;
+      const flags = [];
+      if (val.startsWith('http://')) { score += 25; flags.push('Insecure HTTP (no TLS)'); }
+      if (/login|verify|secure|update|bank|account/.test(val)) { score += 30; flags.push('Sensitive credential keyword'); }
+      if (/\.xyz|\.top|\.zip|\.click/.test(val)) { score += 25; flags.push('High-risk TLD'); }
+      if (val.length > 55) { score += 15; flags.push('Unusually long URL'); }
+      const level = score >= 50 ? 'HIGH RISK' : score >= 25 ? 'CAUTION' : 'LOW RISK';
+      out.textContent = `Risk Level: ${level} (${score}/100)\nSignals: ${flags.length ? flags.join(', ') : 'None detected'}`;
+    }
+
+    // Nookly note structurer demo
+    function structureNote() {
+      const text = document.getElementById('noteInput').value.trim();
+      const out = document.getElementById('noteOutput');
+      if (!text) { out.textContent = 'Enter a carer note above.'; return; }
+      out.textContent = JSON.stringify({
+        nutrition: /ate|meal|lunch|dinner|food/i.test(text) ? 'Meal recorded' : 'No update',
+        hydration: /water|drink|ml|fluid/i.test(text) ? 'Fluid intake logged' : 'No update',
+        mood: /cheerful|happy|calm|good/i.test(text) ? 'Positive' : 'Review recommended',
+        status: 'PENDING_STAFF_SIGN_OFF'
+      }, null, 2);
+    }
+
+    // Terminal
+    const termIn = document.getElementById('termIn');
+    const termOut = document.getElementById('termOut');
+    const cmds = {
+      help: 'Available commands: nookly, metai, skills, contact, clear',
+      nookly: 'Nookly (https://nookly.uk) — Role: CTO & Co-Founder | Smart & Safe UK Care Software.',
+      metai: 'MET AI Solutions (https://metaisolutions.com) — Role: Founder & CEO | Custom AI & Cloud Engineering.',
+      skills: 'AI/ML, TensorFlow, OpenCV, Computer Vision, React, Node.js, Flask, AWS, UK Healthcare Compliance.',
+      contact: 'Email: eeswarmakineni@outlook.com | Phone: +44 7352 688851 | GitHub: github.com/makinenieeswar'
+    };
+    termIn.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const c = termIn.value.trim().toLowerCase();
+      termIn.value = '';
+      if (c === 'clear') { termOut.textContent = ''; return; }
+      termOut.textContent += `\n> ${c}\n${cmds[c] || 'Unknown command. Type "help".'}`;
+    });
+
+    // Copy helper
+    function copyText(str) {
+      navigator.clipboard.writeText(str);
+      const t = document.getElementById('toast');
+      t.textContent = `Copied: ${str}`;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+  </script>
 </body>
 </html>
